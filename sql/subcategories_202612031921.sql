@@ -1,0 +1,7 @@
+INSERT INTO subcategories (subcategory_id,category_id,subcategory_name) VALUES
+	 (1,1,'Однодневные рюкзаки'),
+	 (2,1,'Треккинговые рюкзаки'),
+	 (3,2,'Палатки'),
+	 (4,2,'Тенты'),
+	 (5,3,'Спальные мешки'),
+	 (6,3,'Коврики');
