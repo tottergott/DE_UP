@@ -1,0 +1,25 @@
+{% load static %}
+{% for product in products %}
+<div class="main-card {{ product.bg_class }}">
+    <img class="product-pic"
+         src="{% if product.image_path %}{% static product.image_path %}{% else %}{% static 'picture.png' %}{% endif %}" />
+
+    <div class="product-info">
+        <div class="product-title">
+            <a href="{% url 'product-detail' product.pk %}">{{ product.manufacturer }} | {{ product.product_name }}</a>
+        </div>
+        <div>Категория: {{ product.category }}</div>
+        <div>Количество: {{ product.count }}</div>
+        <div>Материал: {{ product.material }}</div>
+    </div>
+
+    <div>
+        <div><b>Цена: {{ product.base_price }} руб.</b></div>
+        {% if not product.has_prev_month_orders %}
+            <div>Цена со скидкой: {{ product.discounted_price }} руб.</div>
+        {% endif %}
+    </div>
+</div>
+{% empty %}
+<div>не найдено</div>
+{% endfor %}

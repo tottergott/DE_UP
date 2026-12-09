@@ -1,0 +1,35 @@
+{%extends 'base.html'%}
+{%block title%}Тропа{%endblock%}
+{%block content%}
+<h1>Каталог</h1>
+{% if request.session.user_login %}
+<form method="GET" action="{% url 'main' %}">
+    <label for="ordering">Сортировка по цене:</label>
+    <select name="ordering" id="ordering">
+        <option value="">по умолчанию</option>
+        <option value="asc" {% if request.GET.ordering == 'asc' %}selected{% endif %}>по возрастанию</option>
+        <option value="desc" {% if request.GET.ordering == 'desc' %}selected{% endif %}>по убыванию</option>
+    </select>
+
+    <label for="category">Категория:</label>
+    <select name="category" id="category">
+        <option value="">Все категории</option>
+        {% for category in categories %}
+            <option value="{{ category.category_id }}"
+                {% if request.GET.category == category.category_id|stringformat:"s" %}selected{% endif %}>
+                {{ category.category_name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <label for="search">Поиск:</label>
+    <input type="text" name="search" id="search" value="{{ request.GET.search }}">
+
+    <button type="submit">Применить</button>
+</form>
+{% endif %}
+
+<div class="product-list">
+    {% include '_catalog.html' %}
+</div>
+{% endblock %}

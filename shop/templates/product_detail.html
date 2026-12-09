@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Подробности товара{% endblock title %}
+{% block content %}
+<div class="main-card">
+    <div>
+        <img class="product-pic"
+             src="{% if product.image_path %}{% static product.image_path %}{% else %}{% static 'picture.png' %}{% endif %}">
+    </div>
+    <div class="product-info">
+        <div class="product-title">
+            <a href="{% url 'product-detail' product.pk %}">{{ product.manufacturer }} | {{ product.product_name }}</a>
+        </div>
+        <div>Категория: {{ product.category }}</div>
+        <div>Количество: {{ product.count }}</div>
+        <div>Материал: {{ product.material }}</div>
+        <div>Описание: {{ product.description }}</div>
+
+        <div>
+            <div>Доступные варианты:</div>
+            {% for si in product.stockitem_set.all %}
+                {% if si.available_quantity > 0 %}
+                    <div>
+                        Тип товара: {{ si.variant.variant_name }};
+                        Доступное количество: {{ si.available_quantity }}
+                        <form method="post" action="{% url 'add' %}">
+                            {% csrf_token %}
+                            <input name="si_id" value="{{ si.stock_item_id }}" hidden>
+                            <button type="submit" class="accent">Добавить в корзину</button>
+                        </form>
+                    </div>
+                {% endif %}
+            {% empty %}
+                <div>Нет доступного типа товара</div>
+            {% endfor %}
+        </div>
+    </div>
+    <div>
+        <div><b>Цена: {{ product.base_price }} руб.</b></div>
+        {% if not product.has_prev_month_orders %}
+            <div>Цена со скидкой: {{ product.discounted_price }} руб.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}
